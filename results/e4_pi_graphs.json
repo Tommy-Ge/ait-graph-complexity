@@ -1,0 +1,167 @@
+[
+ {
+  "n": 32,
+  "edges": 226,
+  "density": 0.45564516129032256,
+  "degree_mean": 14.125,
+  "degree_std": 2.54644359843292,
+  "degree_min": 10,
+  "degree_max": 19,
+  "adjacency_entropy": 0.9943159541176075,
+  "degree_entropy": 2.9790301730294653,
+  "log2_n": 5.0,
+  "degree_entropy_er": {
+   "mean": 3.1399291536695357,
+   "std": 0.1932917082339472,
+   "n": 20
+  },
+  "bdm": 1925.3411140607295,
+  "bdm_er": {
+   "mean": 1891.8274983017413,
+   "std": 44.56220034975722,
+   "n": 20
+  },
+  "bdm_ratio": 1.017714942714953,
+  "bdm_z": 0.7520637557380123,
+  "compress": 1112.0,
+  "compress_er": {
+   "mean": 1112.0,
+   "std": 0.0,
+   "n": 20
+  },
+  "compress_ratio": 1.0,
+  "compress_z": NaN
+ },
+ {
+  "n": 64,
+  "edges": 975,
+  "density": 0.4836309523809524,
+  "degree_mean": 30.46875,
+  "degree_std": 3.8241369532876304,
+  "degree_min": 18,
+  "degree_max": 39,
+  "adjacency_entropy": 0.999226733913735,
+  "degree_entropy": 3.674657753507522,
+  "log2_n": 6.0,
+  "degree_entropy_er": {
+   "mean": 3.737800983973316,
+   "std": 0.11427719145828456,
+   "n": 20
+  },
+  "bdm": 7636.001568764609,
+  "bdm_er": {
+   "mean": 7622.3498083522545,
+   "std": 65.61986442234577,
+   "n": 20
+  },
+  "bdm_ratio": 1.0017910173051092,
+  "bdm_z": 0.2080431060400934,
+  "compress": 4184.0,
+  "compress_er": {
+   "mean": 4184.0,
+   "std": 0.0,
+   "n": 20
+  },
+  "compress_ratio": 1.0,
+  "compress_z": NaN
+ },
+ {
+  "n": 128,
+  "edges": 4055,
+  "density": 0.49889271653543305,
+  "degree_mean": 63.359375,
+  "degree_std": 5.387680355159816,
+  "degree_min": 52,
+  "degree_max": 76,
+  "adjacency_entropy": 0.9999964622876427,
+  "degree_entropy": 4.333721143646136,
+  "log2_n": 7.0,
+  "degree_entropy_er": {
+   "mean": 4.336831161238726,
+   "std": 0.0925155590656532,
+   "n": 20
+  },
+  "bdm": 30636.357618209015,
+  "bdm_er": {
+   "mean": 30473.66814053944,
+   "std": 156.9286342442412,
+   "n": 20
+  },
+  "bdm_ratio": 1.0053386903381396,
+  "bdm_z": 1.036709957064727,
+  "compress": 16472.0,
+  "compress_er": {
+   "mean": 16472.0,
+   "std": 0.0,
+   "n": 20
+  },
+  "compress_ratio": 1.0,
+  "compress_z": NaN
+ },
+ {
+  "n": 256,
+  "edges": 16340,
+  "density": 0.5006127450980392,
+  "degree_mean": 127.65625,
+  "degree_std": 8.313146121505383,
+  "degree_min": 106,
+  "degree_max": 152,
+  "adjacency_entropy": 0.9999989166611083,
+  "degree_entropy": 4.893536797076589,
+  "log2_n": 8.0,
+  "degree_entropy_er": {
+   "mean": 4.895467249262458,
+   "std": 0.05115408624423597,
+   "n": 20
+  },
+  "bdm": 120329.09421808408,
+  "bdm_er": {
+   "mean": 119138.2355158173,
+   "std": 540.4887279146326,
+   "n": 20
+  },
+  "bdm_ratio": 1.0099956046613487,
+  "bdm_z": 2.2032997928772122,
+  "compress": 65624.0,
+  "compress_er": {
+   "mean": 65624.0,
+   "std": 0.0,
+   "n": 20
+  },
+  "compress_ratio": 1.0,
+  "compress_z": NaN
+ },
+ {
+  "n": 512,
+  "edges": 65391,
+  "density": 0.4998700464774951,
+  "degree_mean": 255.43359375,
+  "degree_std": 11.656521627825384,
+  "degree_min": 216,
+  "degree_max": 289,
+  "adjacency_entropy": 0.9999999512717683,
+  "degree_entropy": 5.490211064185334,
+  "log2_n": 9.0,
+  "degree_entropy_er": {
+   "mean": 5.439905507405756,
+   "std": 0.030363552506667453,
+   "n": 20
+  },
+  "bdm": 434407.4797099009,
+  "bdm_er": {
+   "mean": 437389.3448542237,
+   "std": 1562.270584242167,
+   "n": 20
+  },
+  "bdm_ratio": 0.9931825839394496,
+  "bdm_z": -1.908673935488107,
+  "compress": 262272.0,
+  "compress_er": {
+   "mean": 262272.0,
+   "std": 0.0,
+   "n": 20
+  },
+  "compress_ratio": 1.0,
+  "compress_z": NaN
+ }
+]
