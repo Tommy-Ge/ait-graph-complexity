@@ -29,9 +29,10 @@ def main() -> None:
 
     if args.quick:
         cfg = dict(e1=dict(seeds=3), e2=dict(ns=(10, 20, 30), nulls=3),
-                   e3=dict(n=30, nulls=4, perms=4), e4=dict(ns=(32, 64), nulls=3))
+                   e3=dict(n=30, nulls=4, perms=4), e4=dict(ns=(32, 64), nulls=3),
+                   e5=dict(n=30, nulls=4, perms=4))
     else:
-        cfg = dict(e1={}, e2={}, e3={}, e4={})
+        cfg = dict(e1={}, e2={}, e3={}, e4={}, e5={})
 
     t0 = time.time()
     steps = [
@@ -39,6 +40,7 @@ def main() -> None:
         ("e2_zk_growth", ex.zk_growth, cfg["e2"]),
         ("e3_label_dependence", ex.label_dependence, cfg["e3"]),
         ("e4_pi_graphs", ex.pi_graphs, cfg["e4"]),
+        ("e5_ordering_stability", ex.ordering_stability, cfg["e5"]),
     ]
     for name, fn, kw in steps:
         t = time.time()

@@ -37,7 +37,7 @@
 |---|---|
 | Bits to specify a relabelling, log₂(\|V\|!) | 960 |
 | K of a typical ER graph with the same \|V\|, \|E\|, log₂ C(\|V\|(\|V\|−1)/2, \|E\|) | 10,366 |
-| **Ceiling on K(relabelled ZK) ÷ K(ER)**, ignoring the O(log n) + constant terms | **9.3%** |
+| **Rough ceiling on K(relabelled ZK) ÷ K(ER)**, ignoring the O(log n) and reference-machine constant terms | **≈ 9%** |
 | BDM's estimate of the same ratio | 79% |
 | zlib's estimate of the same ratio | 49% |
 
@@ -50,3 +50,10 @@
 | 128 | 0.499 | 52–76 | 1.0000 | 4.33 | 4.34 | 7 | 1.005 (+1.0) | 1.000 |
 | 256 | 0.501 | 106–152 | 1.0000 | 4.89 | 4.90 | 8 | 1.010 (+2.2) | 1.000 |
 | 512 | 0.500 | 216–289 | 1.0000 | 5.49 | 5.44 | 9 | 0.993 (-1.9) | 1.000 |
+
+## e5
+
+| Ordering, applied after shuffling the labels | BDM ÷ ER, on construction labels | BDM ÷ ER, mean ± sd over shuffles | range | distinct BDM values | zlib ÷ ER, mean ± sd |
+|---|---|---|---|---|---|
+| Reverse Cuthill–McKee | 7.4% | 6.8% ± 1.4% | 3.4%–7.4% | 2 of 50 | 21.5% ± 1.2% |
+| Sorted by degree | 12% | 14.9% ± 0.9% | 12.8%–16.7% | 50 of 50 | 27.1% ± 0.3% |

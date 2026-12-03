@@ -243,10 +243,21 @@ def table_e3_bound(e3):
         "| Quantity | Value |", "|---|---|",
         f"| Bits to specify a relabelling, log₂(\\|V\\|!) | {perm:,.0f} |",
         f"| K of a typical ER graph with the same \\|V\\|, \\|E\\|, log₂ C(\\|V\\|(\\|V\\|−1)/2, \\|E\\|) | {er_k:,.0f} |",
-        f"| **Ceiling on K(relabelled ZK) ÷ K(ER)**, ignoring the O(log n) + constant terms | **{perm / er_k:.1%}** |",
+        f"| **Rough ceiling on K(relabelled ZK) ÷ K(ER)**, ignoring the O(log n) and reference-machine constant terms | **≈ {perm / er_k:.0%}** |",
         f"| BDM's estimate of the same ratio | {r['bdm']['ratio_er']:.0%} |",
         f"| zlib's estimate of the same ratio | {r['compress']['ratio_er']:.0%} |",
     ])
+
+
+def table_e5(e5):
+    out = ["| Ordering, applied after shuffling the labels | BDM ÷ ER, on construction labels | BDM ÷ ER, mean ± sd over shuffles | range | distinct BDM values | zlib ÷ ER, mean ± sd |",
+           "|---|---|---|---|---|---|"]
+    for kind in ("rcm", "degree"):
+        b, c = e5["orderings"][kind]["bdm"], e5["orderings"][kind]["compress"]
+        out.append(f"| {ORDER_LABELS[kind]} | {pct(b['construction_labels_ratio'])} | {b['ratio_mean']:.1%} ± {b['ratio_std']:.1%} "
+                   f"| {b['ratio_min']:.1%}–{b['ratio_max']:.1%} | {b['distinct_values']} of {e5['perms']} "
+                   f"| {c['ratio_mean']:.1%} ± {c['ratio_std']:.1%} |")
+    return "\n".join(out)
 
 
 def table_e4(rows):
@@ -272,14 +283,15 @@ def inject(path: Path, tables: dict) -> None:
 
 
 def main():
-    e1, e2, e3, e4 = (load(n) for n in ("e1_ba_vs_er", "e2_zk_growth", "e3_label_dependence", "e4_pi_graphs"))
+    e1, e2, e3, e4, e5 = (load(n) for n in ("e1_ba_vs_er", "e2_zk_growth", "e3_label_dependence", "e4_pi_graphs",
+                                            "e5_ordering_stability"))
     fig_zk_drawing()
     fig_ba_vs_er(e1)
     fig_zk_entropy(e2)
     fig_zk_complexity(e2)
     fig_label_dependence(e3)
     tables = {"e1": table_e1(e1), "e2": table_e2(e2), "e3": table_e3(e3), "e3bound": table_e3_bound(e3),
-              "e4": table_e4(e4)}
+              "e4": table_e4(e4), "e5": table_e5(e5)}
     (RES / "tables.md").write_text("\n\n".join(f"## {k}\n\n{v}" for k, v in tables.items()) + "\n")
     for readme in ("README.md", "README.zh-CN.md"):
         inject(ROOT / readme, tables)

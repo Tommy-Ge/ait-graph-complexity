@@ -104,8 +104,9 @@ def ordering(G: nx.Graph, kind: str, seed: int | None = None) -> list:
 
     - "natural": sorted node labels (the construction order for ZK / BA)
     - "random":  a uniformly random permutation (an equally valid, isomorphic description)
-    - "degree":  by degree, descending, ties by label (a cheap canonical-ish order)
-    - "rcm":     reverse Cuthill-McKee (bandwidth-reducing; label-free up to ties)
+    - "degree":  by degree, descending, ties by label (so it still depends on the labels)
+    - "rcm":     reverse Cuthill-McKee (bandwidth-reducing; NOT canonical: the start node
+                 and ties are picked by node iteration order, see E5)
     """
     nodes = sorted(G.nodes())
     if kind == "natural":

@@ -87,3 +87,11 @@ def test_orderings_give_isomorphic_adjacency(kind):
     assert sorted(order) == sorted(G.nodes())
     H = nx.from_numpy_array(adjacency(G, order))
     assert nx.is_isomorphic(G, H)
+
+
+def test_shuffled_copy_is_isomorphic_with_new_labels():
+    from aitgraph.experiments import shuffled_copy
+    G = zk_graph(20)
+    H = shuffled_copy(G, seed=1)
+    assert nx.is_isomorphic(G, H)
+    assert list(H.nodes()) != list(G.nodes())

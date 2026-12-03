@@ -140,3 +140,44 @@ def pi_graphs(ns=(32, 64, 128, 256, 512), nulls: int = 20) -> list[dict]:
             row[f"{k}_z"] = (zk[k] - st["mean"]) / st["std"] if st["std"] > 0 else float("nan")
         rows.append(row)
     return rows
+
+
+# ---------------------------------------------------------------------------
+# E5  Extension: are the "label-free" orderings actually label-free?
+# ---------------------------------------------------------------------------
+
+def shuffled_copy(G: nx.Graph, seed: int) -> nx.Graph:
+    """An isomorphic copy of G with random labels and random node/edge insertion order."""
+    rng = np.random.default_rng(seed)
+    nodes = list(G.nodes())
+    mapping = dict(zip(nodes, (int(i) for i in rng.permutation(len(nodes)))))
+    H = nx.Graph()
+    H.add_nodes_from(mapping[nodes[i]] for i in rng.permutation(len(nodes)))
+    edges = list(G.edges())
+    H.add_edges_from((mapping[edges[i][0]], mapping[edges[i][1]]) for i in rng.permutation(len(edges)))
+    return H
+
+
+def ordering_stability(n: int = 100, nulls: int = 50, perms: int = 50) -> dict:
+    """Shuffle ZK's labels first, then apply RCM / degree ordering; how much does the score move?"""
+    G = zk_graph(n)
+    er = [er_null(G, seed=s) for s in range(nulls)]
+    out = {"n": n, "nodes": G.number_of_nodes(), "perms": perms, "orderings": {}}
+    for kind in ("rcm", "degree"):
+        base = matrix_measures(G, kind)  # applied to the construction labels, as in E3
+        zk = [matrix_measures(shuffled_copy(G, 3000 + r), kind) for r in range(perms)]
+        er_m = [matrix_measures(shuffled_copy(H, 4000 + i), kind) for i, H in enumerate(er)]
+        entry = {}
+        for k in ("bdm", "compress"):
+            e = _stats([x[k] for x in er_m])
+            ratios = np.array([x[k] / e["mean"] for x in zk])
+            entry[k] = {
+                "er": e,
+                "construction_labels_ratio": base[k] / e["mean"],
+                "ratio_mean": float(ratios.mean()), "ratio_std": float(ratios.std(ddof=1)),
+                "ratio_min": float(ratios.min()), "ratio_max": float(ratios.max()),
+                "ratio_values": ratios.tolist(),
+                "distinct_values": len({round(x[k], 6) for x in zk}),
+            }
+        out["orderings"][kind] = entry
+    return out
